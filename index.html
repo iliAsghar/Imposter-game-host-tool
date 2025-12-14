@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Imposter Host Tool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    /* THEME VARIABLES */
+    :root {
+      --bg: #020617;
+      --app-bg: #020617;
+      --card-bg: #020617;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #4b5563;
+      --border-strong: #374151;
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.1);
+      --danger: #f97373;
+      --success: #4ade80;
+      --table-head-bg: #0b1220;
+      --shadow-main: 0 20px 40px rgba(15, 23, 42, 0.8),
+                     0 0 0 1px rgba(148, 163, 184, 0.4);
+      --input-bg: #020617;
+    }
+
+    body.light {
+      --bg: #f3f4f6;
+      --app-bg: #eef2ff;
+      --card-bg: #ffffff;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+      --border-strong: #94a3b8;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.08);
+      --danger: #dc2626;
+      --success: #16a34a;
+      --table-head-bg: #e5e7eb;
+      --shadow-main: 0 16px 32px rgba(15, 23, 42, 0.18),
+                     0 0 0 1px rgba(148, 163, 184, 0.4);
+      --input-bg: #f9fafb;
+    }
+
+    /* LAYOUT */
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--app-bg);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow-main);
+    }
+
+    .headerRow {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .themeToggle {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .sections {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .section {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      padding: 12px 14px;
+    }
+
+    .sectionHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sectionTitle {
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .sectionSubtitle {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* HOW-TO LIST */
+    .howtoList {
+      margin: 4px 0 0;
+      padding-left: 16px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .howtoList li {
+      margin-bottom: 2px;
+    }
+
+    /* FORMS */
+    label {
+      font-size: 12px;
+      display: block;
+      margin-top: 6px;
+      margin-bottom: 3px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    textarea, input, select {
+      width: 100%;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    textarea::placeholder,
+    input::placeholder {
+      color: var(--muted);
+    }
+
+    .smallHint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .twoCols {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .twoCols > div {
+      flex: 1 1 220px;
+    }
+
+    .controls {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    button.secondary {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    button.roundBtn {
+      background: #4b5563;
+      color: white;
+    }
+
+    button.smallBtn {
+      font-size: 11px;
+      padding: 5px 10px;
+      letter-spacing: 0.04em;
+    }
+
+    button:hover {
+      filter: brightness(1.05);
+    }
+
+    /* STATUS */
+    #status {
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* GAME SECTION */
+    #results {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .summary {
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .summary span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .roundHeader {
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .roundLeft {
+      flex: 1 1 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .roundLabel {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .timerBox {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    #timerDisplay {
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .roundButtons {
+      flex: 1 1 220px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .playerTable {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+
+    .playerTable th,
+    .playerTable td {
+      border: 1px solid var(--border-strong);
+      padding: 5px;
+      text-align: left;
+    }
+
+    .playerTable th {
+      background: var(--table-head-bg);
+      font-weight: 600;
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    body.light .playerTable th {
+      color: #111827;
+    }
+
+    .playerRow.eliminated {
+      opacity: 0.55;
+      text-decoration: line-through;
+    }
+
+    .roleTag {
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      border: 1px solid var(--border);
+      display: inline-block;
+    }
+
+    .roleTag.imposter {
+      border-color: var(--danger);
+      color: #fecaca;
+    }
+
+    .roleTag.crewmate {
+      border-color: var(--success);
+      color: #bbf7d0;
+    }
+
+    /* VOTE CONTROLS */
+    .voteControls {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .voteBtn {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      padding: 2px 7px;
+      cursor: pointer;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    .voteBtn:hover {
+      background: var(--accent-soft);
+    }
+
+    .voteCount {
+      min-width: 18px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .history {
+      margin-top: 8px;
+      font-size: 11px;
+      border-top: 1px dashed var(--border-strong);
+      padding-top: 6px;
+    }
+
+    .history h3 {
+      margin: 0 0 4px;
+      font-size: 12px;
+    }
+
+    .historyRound {
+      margin-bottom: 4px;
+    }
+
+    .historyRoundTitle {
+      font-weight: 600;
+      margin-bottom: 1px;
+    }
+
+    pre {
+      margin-top: 6px;
+      background: var(--input-bg);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 8px;
+      font-size: 11px;
+      max-height: 220px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="headerRow">
+      <div>
+        <h1>Imposter Host Tool</h1>
+        <p class="subtitle">
+          A private host-only control panel for your word imposter game. Runs locally in your browser.
+        </p>
+      </div>
+      <button id="themeToggleBtn" class="themeToggle">☀️ Light mode</button>
+    </div>
+
+    <div class="sections">
+      <!-- HOW TO HOST -->
+      <section class="section">
+        <div class="sectionHeader">
+          <div class="sectionTitle">How to host</div>
+        </div>
+        <ol class="howtoList">
+          <li>In <strong>Step 1</strong>, enter player names and your two words (or choose a preset).</li>
+          <li>Click <strong>Generate roles</strong>. Use the list to DM each person their word on Discord.</li>
+          <li>Start the round. Players give their clues out loud; you type their clue & tap votes in the table.</li>
+          <li>After voting, check eliminated players or tap <strong>Auto-eliminate top voted</strong>.</li>
+          <li>Click <strong>Save round & start next</strong> to log what happened and move to the next round.</li>
+        </ol>
+      </section>
+
+      <!-- STEP 1: SETUP -->
+      <section class="section">
+        <div class="sectionHeader">
+          <div class="sectionTitle">Step 1 · Setup players & words</div>
+          <div class="sectionSubtitle">Use presets if you want quick pairs, or type your own.</div>
+        </div>
+
+        <label for="presetSelect">Word pair presets (optional)</label>
+        <select id="presetSelect">
+          <option value="">— choose a preset (optional) —</option>
+          <option value="holy|divine">holy / divine</option>
+          <option value="whistle|flute">whistle / flute</option>
+          <option value="beach|pool">beach / pool</option>
+          <option value="castle|mansion">castle / mansion</option>
+          <option value="doctor|nurse">doctor / nurse</option>
+          <option value="desert|beach">desert / beach</option>
+          <option value="rain|storm">rain / storm</option>
+          <option value="caramel|toffee">caramel / toffee</option>
+          <option value="pig|boar">pig / boar</option>
+          <option value="examine|inspect">examine / inspect</option>
+        </select>
+        <div class="smallHint">Choosing a preset fills the fields below. You can still change them.</div>
+
+        <label for="namesInput">Player names</label>
+        <textarea id="namesInput" placeholder="One name per line or comma separated&#10;e.g.&#10;Alex&#10;Sam&#10;Jamie&#10;Taylor&#10;Riley"></textarea>
+        <div class="smallHint">Duplicates are ignored. Minimum 3 players.</div>
+
+        <div class="twoCols">
+          <div>
+            <label for="crewWord">Crewmate word</label>
+            <input id="crewWord" placeholder="e.g. BEACH" />
+          </div>
+          <div>
+            <label for="impWord">Imposter word</label>
+            <input id="impWord" placeholder="e.g. POOL" />
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="generateBtn">🎭 Generate roles</button>
+          <button id="clearBtn" class="secondary">🧹 Clear all</button>
+          <button id="copyBtn" class="secondary">📋 Copy summary</button>
+        </div>
+
+        <div id="status">Ready when you are.</div>
+      </section>
+
+      <!-- STEP 2: RUN THE GAME -->
+      <section class="section">
+        <div class="sectionHeader">
+          <div class="sectionTitle">Step 2 · Run the game</div>
+          <div class="sectionSubtitle">Use this to track clues, votes, eliminations, and rounds.</div>
+        </div>
+
+        <div id="results">
+          <div class="summary" id="summary"></div>
+
+          <div class="roundHeader">
+            <div class="roundLeft">
+              <div class="roundLabel" id="roundLabel">Round 1</div>
+              <div class="timerBox">
+                <span>Timer:</span>
+                <span id="timerDisplay">02:00</span>
+                <button id="timerStartBtn" class="smallBtn secondary">▶</button>
+                <button id="timerPauseBtn" class="smallBtn secondary">⏸</button>
+                <button id="timerResetBtn" class="smallBtn secondary">⟲</button>
+              </div>
+              <div class="smallHint">Default round timer is 2 minutes. You can ignore it if you prefer vibes-only timing.</div>
+            </div>
+            <div class="roundButtons">
+              <button id="resetRoundBtn" class="roundBtn smallBtn">Reset this round</button>
+              <button id="nextRoundBtn" class="roundBtn smallBtn">Save round & start next</button>
+            </div>
+          </div>
+
+          <div class="smallHint">
+            During the round, type each player's clue and tap ➕ / ➖ for votes. After voting, you can auto-eliminate
+            the highest-voted players or toggle elimination manually.
+          </div>
+
+          <table class="playerTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Player</th>
+                <th>Role &amp; Word</th>
+                <th>Clue (this round)</th>
+                <th>Votes (this round)</th>
+                <th>Eliminated?</th>
+              </tr>
+            </thead>
+            <tbody id="playerTableBody"></tbody>
+          </table>
+
+          <div class="controls" style="margin-top: 4px;">
+            <button id="autoElimBtn" class="secondary smallBtn">⚖ Auto-eliminate top voted</button>
+          </div>
+
+          <div class="history" id="history">
+            <h3>Round history</h3>
+            <div id="historyContent"></div>
+          </div>
+
+          <pre id="summaryText"></pre>
+        </div>
+
+        <div id="noGameYetHint" class="smallHint">
+          Generate roles in Step 1 to unlock the game controls here.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const namesInput = document.getElementById("namesInput");
+    const crewWordInput = document.getElementById("crewWord");
+    const impWordInput = document.getElementById("impWord");
+    const presetSelect = document.getElementById("presetSelect");
+
+    const generateBtn = document.getElementById("generateBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const statusEl = document.getElementById("status");
+    const resultsEl = document.getElementById("results");
+    const noGameYetHint = document.getElementById("noGameYetHint");
+    const summaryEl = document.getElementById("summary");
+    const summaryTextEl = document.getElementById("summaryText");
+    const playerTableBody = document.getElementById("playerTableBody");
+    const roundLabel = document.getElementById("roundLabel");
+    const nextRoundBtn = document.getElementById("nextRoundBtn");
+    const resetRoundBtn = document.getElementById("resetRoundBtn");
+    const historyContent = document.getElementById("historyContent");
+    const autoElimBtn = document.getElementById("autoElimBtn");
+
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerStartBtn = document.getElementById("timerStartBtn");
+    const timerPauseBtn = document.getElementById("timerPauseBtn");
+    const timerResetBtn = document.getElementById("timerResetBtn");
+
+    const themeToggleBtn = document.getElementById("themeToggleBtn");
+
+    let playersState = []; // { name, role, word, eliminated }
+    let roundNumber = 1;
+    let roundsHistory = []; // [{ round, clues: [...], votes: [...], eliminated: [...] }]
+
+    let roundTimerSeconds = 120; // 2 minutes default
+    let timerRemaining = roundTimerSeconds;
+    let timerIntervalId = null;
+    let isDarkMode = true;
+
+    function setStatus(msg) {
+      statusEl.textContent = msg;
+    }
+
+    function parseNames(raw) {
+      return Array.from(
+        new Set(
+          raw
+            .split(/[\n,]/)
+            .map((n) => n.trim())
+            .filter((n) => n.length > 0)
+        )
+      );
+    }
+
+    function calculateImposters(numPlayers) {
+      if (numPlayers <= 5) return 1;
+      if (numPlayers <= 8) return 2;
+      if (numPlayers <= 11) return 3;
+      return 4;
+    }
+
+    function shuffle(array) {
+      const arr = array.slice();
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function updateRoundLabel() {
+      roundLabel.textContent = `Round ${roundNumber}`;
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${m.toString().padStart(2, "0")}:${s.toString().padStart(2, "0")}`;
+    }
+
+    function updateTimerDisplay() {
+      timerDisplay.textContent = formatTime(timerRemaining);
+    }
+
+    function startTimer() {
+      if (timerIntervalId !== null) return;
+      timerIntervalId = setInterval(() => {
+        if (timerRemaining > 0) {
+          timerRemaining -= 1;
+          updateTimerDisplay();
+        } else {
+          pauseTimer();
+          setStatus(`Round ${roundNumber} timer finished.`);
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      if (timerIntervalId !== null) {
+        clearInterval(timerIntervalId);
+        timerIntervalId = null;
+      }
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      timerRemaining = roundTimerSeconds;
+      updateTimerDisplay();
+    }
+
+    function renderTable() {
+      playerTableBody.innerHTML = "";
+      playersState.forEach((p, index) => {
+        const tr = document.createElement("tr");
+        tr.className = "playerRow";
+        if (p.eliminated) tr.classList.add("eliminated");
+
+        const tdIndex = document.createElement("td");
+        tdIndex.textContent = index + 1;
+        tr.appendChild(tdIndex);
+
+        const tdName = document.createElement("td");
+        tdName.textContent = p.name;
+        tr.appendChild(tdName);
+
+        const tdRole = document.createElement("td");
+        const roleSpan = document.createElement("span");
+        roleSpan.className = "roleTag " + (p.role === "Imposter" ? "imposter" : "crewmate");
+        roleSpan.textContent = p.role;
+        const wordSpan = document.createElement("span");
+        wordSpan.style.display = "block";
+        wordSpan.style.fontSize = "11px";
+        wordSpan.style.color = "#9ca3af";
+        wordSpan.textContent = `Word: ${p.word}`;
+        tdRole.appendChild(roleSpan);
+        tdRole.appendChild(wordSpan);
+        tr.appendChild(tdRole);
+
+        const tdClue = document.createElement("td");
+        const clueInput = document.createElement("input");
+        clueInput.type = "text";
+        clueInput.placeholder = "Clue";
+        clueInput.dataset.playerIndex = index.toString();
+        tdClue.appendChild(clueInput);
+        tr.appendChild(tdClue);
+
+        const tdVotes = document.createElement("td");
+        const votesWrapper = document.createElement("div");
+        votesWrapper.className = "voteControls";
+
+        const minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "voteBtn";
+        minusBtn.textContent = "−";
+        minusBtn.dataset.playerIndex = index.toString();
+
+        const voteSpan = document.createElement("span");
+        voteSpan.className = "voteCount";
+        voteSpan.dataset.playerIndex = index.toString();
+        voteSpan.textContent = "0";
+
+        const plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "voteBtn";
+        plusBtn.textContent = "+";
+        plusBtn.dataset.playerIndex = index.toString();
+
+        minusBtn.addEventListener("click", () => {
+          const current = parseInt(voteSpan.textContent || "0", 10) || 0;
+          const next = Math.max(0, current - 1);
+          voteSpan.textContent = String(next);
+        });
+
+        plusBtn.addEventListener("click", () => {
+          const current = parseInt(voteSpan.textContent || "0", 10) || 0;
+          const next = Math.min(99, current + 1);
+          voteSpan.textContent = String(next);
+        });
+
+        votesWrapper.appendChild(minusBtn);
+        votesWrapper.appendChild(voteSpan);
+        votesWrapper.appendChild(plusBtn);
+        tdVotes.appendChild(votesWrapper);
+        tr.appendChild(tdVotes);
+
+        const tdElim = document.createElement("td");
+        const elimCheckbox = document.createElement("input");
+        elimCheckbox.type = "checkbox";
+        elimCheckbox.checked = p.eliminated;
+        elimCheckbox.dataset.playerIndex = index.toString();
+        elimCheckbox.addEventListener("change", (e) => {
+          const idx = parseInt(e.target.dataset.playerIndex, 10);
+          playersState[idx].eliminated = e.target.checked;
+          tr.classList.toggle("eliminated", playersState[idx].eliminated);
+          updateSummaryText();
+        });
+        tdElim.appendChild(elimCheckbox);
+        tr.appendChild(tdElim);
+
+        playerTableBody.appendChild(tr);
+      });
+    }
+
+    function updateSummaryText() {
+      if (!playersState.length) {
+        summaryTextEl.textContent = "";
+        return;
+      }
+      const crewWord = crewWordInput.value.trim();
+      const impWord = impWordInput.value.trim();
+
+      const lines = [];
+      lines.push(`Crewmate word: ${crewWord}`);
+      lines.push(`Imposter word: ${impWord}`);
+      lines.push("");
+      lines.push("Players:");
+      playersState.forEach((p, i) => {
+        const elimTag = p.eliminated ? " [ELIMINATED]" : "";
+        lines.push(
+          `${i + 1}. ${p.name} – ${p.role} – word: ${p.word}${elimTag}`
+        );
+      });
+
+      if (roundsHistory.length) {
+        lines.push("");
+        lines.push("Round history:");
+        roundsHistory.forEach((r) => {
+          lines.push(`Round ${r.round}:`);
+          if (!r.clues.length && !r.votes.length && !r.eliminated.length) {
+            lines.push("  (no data recorded)");
+          } else {
+            if (r.clues.length) {
+              lines.push("  Clues:");
+              r.clues.forEach((c) => {
+                lines.push(`    ${c.name}: ${c.clue}`);
+              });
+            }
+            if (r.votes.length) {
+              lines.push("  Votes:");
+              r.votes.forEach((v) => {
+                lines.push(`    ${v.name}: ${v.votes}`);
+              });
+            }
+            if (r.eliminated.length) {
+              lines.push("  Eliminated this round: " + r.eliminated.join(", "));
+            }
+          }
+        });
+      }
+
+      summaryTextEl.textContent = lines.join("\n");
+    }
+
+    function generate() {
+      const names = parseNames(namesInput.value);
+      const crewWord = crewWordInput.value.trim();
+      const impWord = impWordInput.value.trim();
+
+      if (names.length < 3) {
+        setStatus("You need at least 3 unique players.");
+        resultsEl.style.display = "none";
+        noGameYetHint.style.display = "block";
+        return;
+      }
+      if (!crewWord || !impWord) {
+        setStatus("Enter both the crewmate word and the imposter word.");
+        resultsEl.style.display = "none";
+        noGameYetHint.style.display = "block";
+        return;
+      }
+
+      let numImps = calculateImposters(names.length);
+      if (numImps >= names.length) numImps = names.length - 1;
+
+      const shuffled = shuffle(names);
+      const impostersSet = new Set(shuffled.slice(0, numImps));
+
+      playersState = shuffled.map((name) => {
+        const isImp = impostersSet.has(name);
+        return {
+          name,
+          role: isImp ? "Imposter" : "Crewmate",
+          word: isImp ? impWord : crewWord,
+          eliminated: false,
+        };
+      });
+
+      roundNumber = 1;
+      roundsHistory = [];
+      updateRoundLabel();
+      resetTimer();
+      renderTable();
+      updateSummaryText();
+
+      summaryEl.innerHTML =
+        `You have <span>${names.length}</span> players and ` +
+        `<span>${numImps}</span> imposter${numImps > 1 ? "s" : ""}.`;
+
+      resultsEl.style.display = "block";
+      noGameYetHint.style.display = "none";
+      setStatus("Imposters generated. Use the table below to run each round.");
+    }
+
+    function saveRoundAndNext() {
+      if (!playersState.length) {
+        setStatus("Generate roles first.");
+        return;
+      }
+
+      const clueInputs = playerTableBody.querySelectorAll("input[type='text']");
+      const voteSpans = playerTableBody.querySelectorAll(".voteCount");
+
+      const clues = [];
+      clueInputs.forEach((input) => {
+        const idx = parseInt(input.dataset.playerIndex, 10);
+        const text = input.value.trim();
+        if (text) {
+          clues.push({ name: playersState[idx].name, clue: text });
+        }
+      });
+
+      const votes = [];
+      voteSpans.forEach((span) => {
+        const idx = parseInt(span.dataset.playerIndex, 10);
+        const num = parseInt(span.textContent || "0", 10) || 0;
+        if (num > 0) {
+          votes.push({ name: playersState[idx].name, votes: num });
+        }
+      });
+
+      const eliminatedNames = playersState
+        .filter((p) => p.eliminated)
+        .map((p) => p.name);
+
+      roundsHistory.push({
+        round: roundNumber,
+        clues,
+        votes,
+        eliminated: eliminatedNames,
+      });
+
+      // clear clues & reset votes to 0
+      clueInputs.forEach((input) => (input.value = ""));
+      voteSpans.forEach((span) => (span.textContent = "0"));
+
+      historyContent.innerHTML = "";
+      roundsHistory.forEach((r) => {
+        const div = document.createElement("div");
+        div.className = "historyRound";
+        const title = document.createElement("div");
+        title.className = "historyRoundTitle";
+        title.textContent = `Round ${r.round}`;
+        div.appendChild(title);
+
+        if (!r.clues.length && !r.votes.length && !r.eliminated.length) {
+          const p = document.createElement("div");
+          p.textContent = "(no data recorded)";
+          div.appendChild(p);
+        } else {
+          if (r.clues.length) {
+            const hc = document.createElement("div");
+            hc.textContent = "Clues:";
+            div.appendChild(hc);
+            r.clues.forEach((c) => {
+              const p = document.createElement("div");
+              p.textContent = `${c.name}: ${c.clue}`;
+              div.appendChild(p);
+            });
+          }
+          if (r.votes.length) {
+            const hv = document.createElement("div");
+            hv.textContent = "Votes:";
+            div.appendChild(hv);
+            r.votes.forEach((v) => {
+              const p = document.createElement("div");
+              p.textContent = `${v.name}: ${v.votes}`;
+              div.appendChild(p);
+            });
+          }
+          if (r.eliminated.length) {
+            const he = document.createElement("div");
+            he.textContent = "Eliminated: " + r.eliminated.join(", ");
+            div.appendChild(he);
+          }
+        }
+
+        historyContent.appendChild(div);
+      });
+
+      roundNumber += 1;
+      updateRoundLabel();
+      resetTimer();
+      setStatus(`Saved Round ${roundNumber - 1}. Now on Round ${roundNumber}.`);
+      updateSummaryText();
+    }
+
+    function resetCurrentRound() {
+      if (!playersState.length) {
+        setStatus("Generate roles first.");
+        return;
+      }
+      const clueInputs = playerTableBody.querySelectorAll("input[type='text']");
+      const voteSpans = playerTableBody.querySelectorAll(".voteCount");
+      clueInputs.forEach((input) => (input.value = ""));
+      voteSpans.forEach((span) => (span.textContent = "0"));
+      resetTimer();
+      setStatus(`Round ${roundNumber} reset. Clues & votes cleared, timer reset.`);
+    }
+
+    function autoEliminateTopVoted() {
+      if (!playersState.length) {
+        setStatus("Generate roles first.");
+        return;
+      }
+      const voteSpans = playerTableBody.querySelectorAll(".voteCount");
+      let maxVotes = 0;
+      const voteMap = [];
+
+      voteSpans.forEach((span) => {
+        const idx = parseInt(span.dataset.playerIndex, 10);
+        const num = parseInt(span.textContent || "0", 10) || 0;
+        voteMap.push({ idx, votes: num });
+        if (num > maxVotes) maxVotes = num;
+      });
+
+      if (maxVotes <= 0) {
+        setStatus("No positive vote counts entered.");
+        return;
+      }
+
+      const eliminatedNames = [];
+      voteMap.forEach(({ idx, votes }) => {
+        if (votes === maxVotes) {
+          playersState[idx].eliminated = true;
+          eliminatedNames.push(playersState[idx].name);
+        }
+      });
+
+      const rows = playerTableBody.querySelectorAll("tr");
+      rows.forEach((row, i) => {
+        row.classList.toggle("eliminated", playersState[i].eliminated);
+      });
+
+      if (eliminatedNames.length) {
+        setStatus(`Auto-eliminated: ${eliminatedNames.join(", ")}`);
+      } else {
+        setStatus("No players eliminated.");
+      }
+
+      updateSummaryText();
+    }
+
+    function clearAll() {
+      namesInput.value = "";
+      crewWordInput.value = "";
+      impWordInput.value = "";
+      presetSelect.value = "";
+      playersState = [];
+      roundsHistory = [];
+      roundNumber = 1;
+      updateRoundLabel();
+      playerTableBody.innerHTML = "";
+      historyContent.innerHTML = "";
+      summaryTextEl.textContent = "";
+      resultsEl.style.display = "none";
+      noGameYetHint.style.display = "block";
+      resetTimer();
+      setStatus("Cleared. Ready for a new game.");
+    }
+
+    function copySummary() {
+      if (!playersState.length) {
+        setStatus("Nothing to copy yet. Generate first.");
+        return;
+      }
+      const text = summaryTextEl.textContent || "";
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand("copy");
+        setStatus("Host summary copied. Paste it wherever you like.");
+      } catch {
+        setStatus("Couldn't copy automatically. You can still select and copy.");
+      }
+      document.body.removeChild(temp);
+    }
+
+    // PRESETS
+    presetSelect.addEventListener("change", () => {
+      const value = presetSelect.value;
+      if (!value) return;
+      const [crew, imp] = value.split("|");
+      crewWordInput.value = crew.toUpperCase();
+      impWordInput.value = imp.toUpperCase();
+      setStatus(`Preset applied: ${crew.toUpperCase()} / ${imp.toUpperCase()}.`);
+    });
+
+    // THEME TOGGLE
+    themeToggleBtn.addEventListener("click", () => {
+      isDarkMode = !isDarkMode;
+      document.body.classList.toggle("light", !isDarkMode);
+      themeToggleBtn.textContent = isDarkMode ? "☀️ Light mode" : "🌙 Dark mode";
+    });
+
+    // TIMER BUTTONS
+    timerStartBtn.addEventListener("click", startTimer);
+    timerPauseBtn.addEventListener("click", pauseTimer);
+    timerResetBtn.addEventListener("click", () => {
+      resetTimer();
+      setStatus(`Timer reset for Round ${roundNumber}.`);
+    });
+
+    // MAIN BUTTONS
+    generateBtn.addEventListener("click", generate);
+    clearBtn.addEventListener("click", clearAll);
+    copyBtn.addEventListener("click", copySummary);
+    nextRoundBtn.addEventListener("click", saveRoundAndNext);
+    resetRoundBtn.addEventListener("click", resetCurrentRound);
+    autoElimBtn.addEventListener("click", autoEliminateTopVoted);
+
+    // INIT
+    updateRoundLabel();
+    updateTimerDisplay();
+  </script>
+</body>
+</html>
